@@ -1,0 +1,155 @@
+:root {
+  /* LEO Driving School Brand Palette */
+  --color-primary: #2246A3;
+  --color-primary-hover: #1B3987;
+  --color-secondary: #1A2941;
+  --color-accent: #F4C542;
+  --color-emerald: #28956E;
+
+  /* Surfaces */
+  --color-bg-main: #FAFBFD;
+  --color-bg-surface: #FFFFFF;
+  --color-bg-secondary: #EAF0FB;
+  --color-bg-decorative: #FFF5D6;
+  --color-bg-dark: #142033;
+
+  /* Text & Borders */
+  --color-text-primary: #202B3A;
+  --color-text-secondary: #647184;
+  --color-border: #DCE3ED;
+
+  /* Mandatory Legendary One Attribution Gradient (Independent of LEO palette) */
+  --legendary-gradient: linear-gradient(
+    90deg,
+    #0066E6 0%,
+    #22C8F4 28%,
+    #65D6B1 55%,
+    #91D66A 78%,
+    #C9EE48 100%
+  );
+
+  /* Typography */
+  --font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'Nunito Sans', system-ui, -apple-system, sans-serif;
+  --font-tech: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+
+  /* Layout */
+  --container-max: 1360px;
+  --section-py-desktop: 96px;
+  --section-py-mobile: 56px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+  font-family: var(--font-body);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-main);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background-color: var(--color-bg-main);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  line-height: 1.65;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--color-secondary);
+  letter-spacing: -0.02em;
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-tech {
+  font-family: var(--font-tech);
+}
+
+.leo-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .leo-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.leo-section {
+  padding-top: var(--section-py-mobile);
+  padding-bottom: var(--section-py-mobile);
+}
+
+@media (min-width: 1024px) {
+  .leo-section {
+    padding-top: var(--section-py-desktop);
+    padding-bottom: var(--section-py-desktop);
+  }
+}
+
+/* Road-inspired subtle dashed divider */
+.road-divider {
+  height: 2px;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--color-border) 0,
+    var(--color-border) 14px,
+    transparent 14px,
+    transparent 24px
+  );
+}
+
+.road-divider-accent {
+  height: 3px;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--color-accent) 0,
+    var(--color-accent) 18px,
+    transparent 18px,
+    transparent 30px
+  );
+}
+
+/* Accessible focus outline */
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Legendary One fixed gradient attribution */
+.legendary-one-credit-link {
+  color: #65D6B1;
+  background-image: var(--legendary-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: filter 0.25s ease, opacity 0.25s ease;
+}
+
+.legendary-one-credit-link:hover,
+.legendary-one-credit-link:focus-visible {
+  filter: brightness(1.12);
+  text-decoration: underline;
+  text-decoration-color: #65D6B1;
+  text-underline-offset: 4px;
+}
